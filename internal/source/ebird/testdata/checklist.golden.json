@@ -1,0 +1,33 @@
+{
+  "url": "https://ebird.org/checklist/S9",
+  "title": "Montrose Point Bird Sanctuary | Cook County",
+  "description": "X Snow Goose\n12 Mallard\n1 unknown1",
+  "color": 2845872,
+  "fields": [
+    {
+      "name": "Observer",
+      "value": "Observer S9",
+      "inline": true
+    },
+    {
+      "name": "Date/time",
+      "value": "2026-01-14 09:00",
+      "inline": true
+    },
+    {
+      "name": "Duration",
+      "value": "1 h 30 min",
+      "inline": true
+    },
+    {
+      "name": "Complete?",
+      "value": "Yes",
+      "inline": true
+    },
+    {
+      "name": "Species",
+      "value": "3",
+      "inline": true
+    }
+  ]
+}
