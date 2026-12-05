@@ -1,0 +1,41 @@
+name: Request hosted access
+description: Ask for your Discord server to be enabled on the hosted Naturalist Bots instance.
+title: "Hosted access: <server name>"
+labels: ["hosted-access"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The hosted bot is free and run by volunteers, so servers are enabled by hand.
+        Invite the bot first (see the README), then fill this in. Don't post anything private:
+        issues are public.
+  - type: input
+    id: server-name
+    attributes:
+      label: Server name
+    validations:
+      required: true
+  - type: input
+    id: server-id
+    attributes:
+      label: Server ID
+      description: Server Settings → Widget, or right-click the server icon → Copy Server ID (Developer Mode on).
+      placeholder: "123456789012345678"
+    validations:
+      required: true
+  - type: textarea
+    id: plans
+    attributes:
+      label: What will you subscribe to?
+      description: Regions, hotspots or iNat places/projects, and roughly how many subscriptions.
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Checks
+      options:
+        - label: I'm an admin or moderator of this server, or have their OK.
+          required: true
+        - label: I've read PRIVACY.md.
+          required: true

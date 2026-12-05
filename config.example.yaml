@@ -1,0 +1,34 @@
+# Naturalist Bots runtime config. Every value has a default; NB_* environment
+# variables override (see docs/self-hosting.md).
+
+discord:
+  # Secret references: env:NAME or gcpsm:projects/PROJECT/secrets/NAME[/versions/V]
+  token: env:NB_DISCORD_TOKEN
+  # The server where /admin is registered. Required to enable any server.
+  home_guild_id: ""
+  # Shown to servers that aren't enabled yet.
+  request_access_url: ""
+
+ebird:
+  api_key: env:NB_EBIRD_API_KEY
+
+inat:
+  # Reject iNat subscriptions with more new observations per day than this.
+  volume_threshold: 500
+  max_pages_per_poll: 5
+
+store:
+  path: /data/naturalist-bots.db
+
+poll:
+  interval: 1h
+  # per_type:
+  #   inat: 30m
+  max_posts_per_poll: 25
+
+heartbeat:
+  # Pinged after every completed poll loop, e.g. a healthchecks.io URL.
+  url: ""
+
+default_guild_cap: 10
+log_format: text

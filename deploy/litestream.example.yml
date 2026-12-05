@@ -1,0 +1,13 @@
+# Litestream continuously replicates the SQLite database to object storage.
+# Copy to litestream.yml and set the replica URL. Credentials come from the
+# environment (GOOGLE_APPLICATION_CREDENTIALS, or AWS_ACCESS_KEY_ID /
+# AWS_SECRET_ACCESS_KEY for S3-compatible storage).
+dbs:
+  - path: /data/naturalist-bots.db
+    replicas:
+      # Google Cloud Storage:
+      - url: gcs://YOUR-BUCKET/naturalist-bots
+      # Or S3 / S3-compatible:
+      # - url: s3://YOUR-BUCKET/naturalist-bots
+        retention: 168h
+        snapshot-interval: 24h

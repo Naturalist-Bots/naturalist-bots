@@ -1,0 +1,21 @@
+# Example for `naturalist-bots import` and `poll-once --dry-run --subscriptions`.
+# IDs are optional; export writes them so files round-trip.
+guilds:
+  - id: "123456789012345678"
+    note: Example server
+subscriptions:
+  - guild: "123456789012345678"
+    channel: "234567890123456789"
+    source: ebird-notable
+    query: {region: US-IL}
+    ignore: {list: us-il}
+  - guild: "123456789012345678"
+    channel: "234567890123456789"
+    source: ebird-checklists
+    query: {region: L1234567}
+    ignore: {list: none}
+  - guild: "123456789012345678"
+    channel: "345678901234567890"
+    source: inat
+    query: {placeId: 35, taxonId: 3}
+    ignore: {list: none}

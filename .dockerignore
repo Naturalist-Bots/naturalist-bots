@@ -1,0 +1,8 @@
+.git
+.github
+deploy
+docs
+*.db
+*.db-shm
+*.db-wal
+naturalist-bots

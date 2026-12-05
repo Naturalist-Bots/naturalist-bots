@@ -1,0 +1,30 @@
+name: Add or change a regional ignore list
+description: Propose a list of species to skip for a state or province's notable feed.
+title: "Ignore list: <region code>"
+labels: ["ignore-lists"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        eBird flags many locally common species as "notable". A regional ignore list keeps
+        them out of a region's feed. Lists live in `lists/ebird/<region>.txt`, one eBird
+        common name per line. A pull request is even better than an issue: see CONTRIBUTING.md.
+  - type: input
+    id: region
+    attributes:
+      label: Region code
+      placeholder: US-WI
+    validations:
+      required: true
+  - type: textarea
+    id: species
+    attributes:
+      label: Species to add or remove
+      description: Use current eBird common names exactly.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: Who maintains this list locally, and how were species chosen?
