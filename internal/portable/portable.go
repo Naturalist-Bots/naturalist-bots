@@ -6,6 +6,7 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"regexp"
 	"sort"
 	"strings"
 
@@ -14,6 +15,8 @@ import (
 	"github.com/Naturalist-Bots/naturalist-bots/internal/model"
 	"github.com/Naturalist-Bots/naturalist-bots/internal/subs"
 )
+
+var snowflake = regexp.MustCompile(`^\d{1,22}$`)
 
 // File is the YAML document.
 type File struct {
@@ -77,6 +80,9 @@ func (f File) Validate(validQuery func(sourceType string, q model.Query) error) 
 		if s.Guild == "" || s.Channel == "" || s.Source == "" {
 			return fmt.Errorf("%s: guild, channel and source are required", where)
 		}
+		if !snowflake.MatchString(s.Guild) || !snowflake.MatchString(s.Channel) {
+			return fmt.Errorf("%s: guild and channel must be numeric Discord IDs", where)
+		}
 		if s.Status != "" && s.Status != model.StatusActive && s.Status != model.StatusPaused {
 			return fmt.Errorf("%s: status must be active or paused", where)
 		}
@@ -92,8 +98,8 @@ func (f File) Validate(validQuery func(sourceType string, q model.Query) error) 
 	}
 	gseen := map[string]bool{}
 	for i, g := range f.Guilds {
-		if g.ID == "" {
-			return fmt.Errorf("guilds[%d]: id is required", i)
+		if !snowflake.MatchString(g.ID) {
+			return fmt.Errorf("guilds[%d]: id must be a numeric Discord ID", i)
 		}
 		if gseen[g.ID] {
 			return fmt.Errorf("guilds[%d]: duplicate id %s", i, g.ID)

@@ -177,5 +177,12 @@ subscriptions:
 	if f.Validate(nil) == nil {
 		t.Fatal("bad status must be rejected")
 	}
-	_ = model.StatusActive
+	f = File{Subscriptions: []Subscription{{Guild: "1", Channel: "CHANNEL_ID_TODO", Source: "x"}}}
+	if err := f.Validate(nil); err == nil || !strings.Contains(err.Error(), "numeric") {
+		t.Fatalf("placeholder channel must be rejected, got %v", err)
+	}
+	f = File{Guilds: []model.Guild{{ID: "my-server"}}}
+	if f.Validate(nil) == nil {
+		t.Fatal("non-numeric guild id must be rejected")
+	}
 }
