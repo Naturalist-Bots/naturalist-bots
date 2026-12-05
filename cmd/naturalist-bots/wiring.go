@@ -16,6 +16,7 @@ import (
 	"github.com/Naturalist-Bots/naturalist-bots/internal/sink/discord"
 	"github.com/Naturalist-Bots/naturalist-bots/internal/source"
 	"github.com/Naturalist-Bots/naturalist-bots/internal/source/ebird"
+	"github.com/Naturalist-Bots/naturalist-bots/internal/source/inat"
 	"github.com/Naturalist-Bots/naturalist-bots/internal/store"
 )
 
@@ -32,6 +33,8 @@ func buildSources(ctx context.Context, cfg config.Config, res *secrets.Resolver,
 	return source.Registry{
 		model.SourceEBirdNotable:    ebird.NewNotable(client),
 		model.SourceEBirdChecklists: ebird.NewChecklists(client, st),
+		model.SourceINat: inat.New(inat.NewClient(cfg.INat.BaseURL, cfg.INat.UserAgent),
+			cfg.INat.VolumeThreshold, cfg.INat.MaxPagesPerPoll, log),
 	}, nil
 }
 
@@ -55,6 +58,8 @@ func validateQuery(sourceType string, q model.Query) error {
 		return ebird.ValidateOffline(q)
 	case model.SourceEBirdChecklists:
 		return ebird.ValidateChecklistsOffline(q)
+	case model.SourceINat:
+		return inat.ValidateOffline(q)
 	default:
 		return nil
 	}
