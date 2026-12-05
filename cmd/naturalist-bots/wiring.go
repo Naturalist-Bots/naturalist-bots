@@ -30,7 +30,8 @@ func buildSources(ctx context.Context, cfg config.Config, res *secrets.Resolver,
 	}
 	client := ebird.NewClient(cfg.EBird.BaseURL, key)
 	return source.Registry{
-		model.SourceEBirdNotable: ebird.NewNotable(client),
+		model.SourceEBirdNotable:    ebird.NewNotable(client),
+		model.SourceEBirdChecklists: ebird.NewChecklists(client, st),
 	}, nil
 }
 
@@ -52,6 +53,8 @@ func validateQuery(sourceType string, q model.Query) error {
 	switch sourceType {
 	case model.SourceEBirdNotable:
 		return ebird.ValidateOffline(q)
+	case model.SourceEBirdChecklists:
+		return ebird.ValidateChecklistsOffline(q)
 	default:
 		return nil
 	}
