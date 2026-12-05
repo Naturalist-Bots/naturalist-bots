@@ -1,0 +1,45 @@
+name: Taxonomy check
+
+# Weekly: check every ignore-list entry against the live eBird taxonomy and open
+# (or update) an issue listing names eBird no longer recognises. Not a PR gate.
+on:
+  schedule:
+    - cron: "17 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Check lists
+        id: check
+        env:
+          EBIRD_API_KEY: ${{ secrets.EBIRD_API_KEY }}
+        run: |
+          set +e
+          go run ./tools/taxonomycheck > report.md
+          code=$?
+          set -e
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -gt 1 ]; then exit "$code"; fi
+      - name: Open or update issue
+        if: steps.check.outputs.code == 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Ignore lists: names not in the eBird taxonomy"
+          num=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq ".[0].number")
+          if [ -n "$num" ]; then
+            gh issue edit "$num" --body-file report.md
+          else
+            gh issue create --title "$title" --body-file report.md --label ignore-lists || \
+              gh issue create --title "$title" --body-file report.md
+          fi

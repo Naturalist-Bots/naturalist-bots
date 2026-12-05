@@ -1,0 +1,9 @@
+[
+  {"sciName": "Anser caerulescens", "comName": "Snow Goose", "speciesCode": "snogoo", "category": "species"},
+  {"sciName": "Anas platyrhynchos", "comName": "Mallard", "speciesCode": "mallar3", "category": "species"},
+  {"sciName": "Anas platyrhynchos (Domestic type)", "comName": "Mallard (Domestic type)", "speciesCode": "mallar2", "category": "domestic"},
+  {"sciName": "Mareca americana x Anas platyrhynchos", "comName": "American Wigeon x Mallard (hybrid)", "speciesCode": "y00478", "category": "hybrid"},
+  {"sciName": "Troglodytes aedon", "comName": "Northern House Wren", "speciesCode": "houwre", "category": "species"},
+  {"sciName": "Bubulcus ibis", "comName": "Western Cattle-Egret", "speciesCode": "categr", "category": "species"},
+  {"sciName": "Setophaga petechia", "comName": "Northern Yellow Warbler", "speciesCode": "yelwar", "category": "species"}
+]

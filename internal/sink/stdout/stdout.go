@@ -26,7 +26,7 @@ func (s *Sink) Post(_ context.Context, t sink.Target, msgs []sink.Message) []sin
 	defer s.mu.Unlock()
 	res := make([]sink.Result, len(msgs))
 	for _, m := range msgs {
-		fmt.Fprint(s.W, Render(t, m))
+		fmt.Fprint(s.W, Render(t, sink.Sanitize(m)))
 	}
 	return res
 }

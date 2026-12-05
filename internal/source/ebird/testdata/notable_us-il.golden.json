@@ -1,0 +1,106 @@
+[
+  {
+    "title": "American Wigeon x Mallard (hybrid) | Champaign County",
+    "color": 65280,
+    "fields": [
+      {
+        "name": "Observer",
+        "value": "—"
+      },
+      {
+        "name": "Location",
+        "value": "Private yard"
+      },
+      {
+        "name": "Date",
+        "value": "2026-01-13"
+      },
+      {
+        "name": "Confirmed?",
+        "value": "No"
+      },
+      {
+        "name": "Check it out on eBird",
+        "value": "https://ebird.org/checklist/S200000002"
+      }
+    ]
+  },
+  {
+    "title": "Ivory Gull | Cook County",
+    "color": 65280,
+    "fields": [
+      {
+        "name": "Observer",
+        "value": "Katherine Johnson"
+      },
+      {
+        "name": "Location",
+        "value": "Lake Calumet -- a very long location name that keeps going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and …"
+      },
+      {
+        "name": "Date",
+        "value": "2026-01-14 07:00"
+      },
+      {
+        "name": "Confirmed?",
+        "value": "Yes"
+      },
+      {
+        "name": "Check it out on eBird",
+        "value": "https://ebird.org/checklist/S200000004"
+      }
+    ]
+  },
+  {
+    "title": "Snowy Owl | Cook County",
+    "color": 65280,
+    "fields": [
+      {
+        "name": "Observer",
+        "value": "Ada Lovelace"
+      },
+      {
+        "name": "Location",
+        "value": "Montrose Point Bird Sanctuary"
+      },
+      {
+        "name": "Date",
+        "value": "2026-01-14 08:30"
+      },
+      {
+        "name": "Confirmed?",
+        "value": "Yes"
+      },
+      {
+        "name": "Check it out on eBird",
+        "value": "https://ebird.org/checklist/S200000001"
+      }
+    ]
+  },
+  {
+    "title": "Snowy Owl | Cook County",
+    "color": 65280,
+    "fields": [
+      {
+        "name": "Observer",
+        "value": "Grace Hopper"
+      },
+      {
+        "name": "Location",
+        "value": "Montrose Beach"
+      },
+      {
+        "name": "Date",
+        "value": "2026-01-14 10:05"
+      },
+      {
+        "name": "Confirmed?",
+        "value": "No"
+      },
+      {
+        "name": "Check it out on eBird",
+        "value": "https://ebird.org/checklist/S200000003"
+      }
+    ]
+  }
+]

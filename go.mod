@@ -4,9 +4,8 @@ go 1.23.1
 
 require (
 	cloud.google.com/go/secretmanager v1.14.1
-	github.com/bwmarrin/discordgo v0.28.1
+	github.com/bwmarrin/discordgo v0.29.0
 	github.com/google/uuid v1.6.0
-	github.com/samber/lo v1.47.0
 	gopkg.in/yaml.v3 v3.0.1
 	modernc.org/sqlite v1.34.5
 )
