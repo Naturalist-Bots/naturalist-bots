@@ -1,0 +1,47 @@
+# Self-hosting with Docker Compose: the bot plus a Litestream sidecar that
+# restores the database on first start and then replicates it continuously.
+#
+#   cp ../config.example.yaml config.yaml          # edit
+#   cp litestream.example.yml litestream.yml       # set your bucket
+#   echo "NB_DISCORD_TOKEN=..." > .env; echo "NB_EBIRD_API_KEY=..." >> .env
+#   docker compose up -d
+#
+# Without off-site backups, delete the litestream services and the depends_on.
+services:
+  restore:
+    image: litestream/litestream:0.3.13
+    command: ["restore", "-if-db-not-exists", "-if-replica-exists", "/data/naturalist-bots.db"]
+    volumes:
+      - data:/data
+      - ./litestream.yml:/etc/litestream.yml:ro
+    env_file: .env
+    restart: "no"
+
+  bot:
+    image: ghcr.io/naturalist-bots/naturalist-bots:latest
+    command: ["run", "--config", "/etc/naturalist-bots/config.yaml"]
+    depends_on:
+      restore:
+        condition: service_completed_successfully
+    volumes:
+      - data:/data
+      - ./config.yaml:/etc/naturalist-bots/config.yaml:ro
+    env_file: .env
+    restart: unless-stopped
+    mem_limit: 256m
+
+  litestream:
+    image: litestream/litestream:0.3.13
+    command: ["replicate"]
+    depends_on:
+      restore:
+        condition: service_completed_successfully
+    volumes:
+      - data:/data
+      - ./litestream.yml:/etc/litestream.yml:ro
+    env_file: .env
+    restart: unless-stopped
+    mem_limit: 128m
+
+volumes:
+  data:

@@ -122,3 +122,12 @@ func TestVersionAndUnknown(t *testing.T) {
 		t.Fatal("unknown command should exit 2")
 	}
 }
+
+func TestExampleFilesAreValid(t *testing.T) {
+	if _, err := config.Load("../../config.example.yaml"); err != nil {
+		t.Fatalf("config.example.yaml: %v", err)
+	}
+	if _, err := readPortable("../../subscriptions.example.yaml"); err != nil {
+		t.Fatalf("subscriptions.example.yaml: %v", err)
+	}
+}
