@@ -1,0 +1,6 @@
+/naturalist-bots
+/dist/
+*.db
+*.db-shm
+*.db-wal
+.env
