@@ -1,0 +1,28 @@
+{
+  "url": "https://www.inaturalist.org/observations/42",
+  "title": "Northern Cardinal (Cardinalis cardinalis) | Cook County, IL, USA",
+  "color": 7646208,
+  "footer": {
+    "text": "iNaturalist"
+  },
+  "image": {
+    "url": "https://static.inaturalist.org/photos/1/medium.jpg"
+  },
+  "fields": [
+    {
+      "name": "Observer",
+      "value": "Ada L (ada)",
+      "inline": true
+    },
+    {
+      "name": "Observed",
+      "value": "2026-05-01",
+      "inline": true
+    },
+    {
+      "name": "Quality grade",
+      "value": "Needs ID",
+      "inline": true
+    }
+  ]
+}
