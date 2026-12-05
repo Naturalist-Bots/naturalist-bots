@@ -5,9 +5,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/Naturalist-Bots/naturalist-bots/internal/collectionutils"
 	"github.com/google/uuid"
 	"github.com/samber/lo"
-	"github.com/Naturalist-Bots/naturalist-bots/internal/collectionutils"
 )
 
 const (
