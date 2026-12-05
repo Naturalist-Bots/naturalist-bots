@@ -459,6 +459,42 @@ func (e *Engine) Baseline(ctx context.Context, subID string) error {
 	return nil
 }
 
+// SeedPreviewCursors sets missing cursors for previewable sources to roughly a day back.
+// Only for dry runs: it makes the next poll show recent results instead of starting from now.
+func (e *Engine) SeedPreviewCursors(ctx context.Context) error {
+	all, err := e.Subs.List(ctx)
+	if err != nil {
+		return err
+	}
+	done := map[string]bool{}
+	for _, sub := range all {
+		gk := sub.GroupKey()
+		if done[gk] || sub.Status != model.StatusActive {
+			continue
+		}
+		done[gk] = true
+		src, ok := e.Sources.Get(sub.SourceType)
+		if !ok {
+			continue
+		}
+		p, ok := src.(source.Previewer)
+		if !ok {
+			continue
+		}
+		if ok, err := store.Exists(ctx, e.Store, cursorKey(gk)); err != nil || ok {
+			continue
+		}
+		c, err := p.PreviewCursor(ctx, sub.Query)
+		if err != nil {
+			return fmt.Errorf("preview cursor for %s: %w", gk, err)
+		}
+		if err := store.PutJSON(ctx, e.Store, cursorKey(gk), cursorRecord{Fetch: c, Pending: c}, 0); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 // Run polls until ctx is cancelled. Source types are polled on their own interval
 // (perType overrides def). Each interval group polls once immediately at start.
 func (e *Engine) Run(ctx context.Context, def time.Duration, perType map[string]time.Duration) {

@@ -239,6 +239,24 @@ func (s *Source) InitCursor(ctx context.Context, q model.Query) (int64, error) {
 	return s.maxID(ctx, q)
 }
 
+// PreviewCursor implements source.Previewer: a cursor just below the first observation
+// created in the last 24 hours, so a dry run shows roughly a day of results.
+func (s *Source) PreviewCursor(ctx context.Context, q model.Query) (int64, error) {
+	v := baseParams(q)
+	v.Set("order_by", "id")
+	v.Set("order", "asc")
+	v.Set("per_page", "1")
+	v.Set("created_d1", s.Now().UTC().Add(-24*time.Hour).Format(time.RFC3339))
+	var r obsResponse
+	if err := s.Client.get(ctx, "/v1/observations", v, &r); err != nil {
+		return 0, err
+	}
+	if len(r.Results) == 0 {
+		return s.maxID(ctx, q)
+	}
+	return r.Results[0].ID - 1, nil
+}
+
 // Fetch returns verifiable observations with IDs above cursor, oldest first, reading at most
 // MaxPages pages. Anything beyond the budget is skipped (counted in Omitted) and the
 // cursor jumps past it.

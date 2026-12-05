@@ -183,6 +183,9 @@ func cmdPollOnce(ctx context.Context, args []string, out, errOut io.Writer, d de
 		}
 		e := dryApp.Engine(sources, stdout.New(out))
 		e.Heartbeat = nil
+		if err := e.SeedPreviewCursors(ctx); err != nil {
+			return err
+		}
 		_, err = e.PollOnce(ctx, typeList...)
 		return err
 	}

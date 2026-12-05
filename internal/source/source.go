@@ -38,6 +38,12 @@ type Cursored interface {
 	InitCursor(ctx context.Context, q model.Query) (int64, error)
 }
 
+// Previewer is implemented by cursored sources that can pick a starting cursor for a
+// dry run (roughly a day back), so previews show recent results.
+type Previewer interface {
+	PreviewCursor(ctx context.Context, q model.Query) (int64, error)
+}
+
 // Validator checks and canonicalises a query at subscribe time.
 type Validator interface {
 	Validate(ctx context.Context, q model.Query) (model.Query, error)
