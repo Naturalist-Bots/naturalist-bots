@@ -25,17 +25,23 @@ func defaultDeps() deps {
 }
 
 func buildSources(ctx context.Context, cfg config.Config, res *secrets.Resolver, st store.Store, log *slog.Logger) (source.Registry, error) {
-	key, err := res.Resolve(ctx, cfg.EBird.APIKey)
-	if err != nil {
-		return nil, fmt.Errorf("ebird.api_key: %w", err)
-	}
-	client := ebird.NewClient(cfg.EBird.BaseURL, key)
-	return source.Registry{
-		model.SourceEBirdNotable:    ebird.NewNotable(client),
-		model.SourceEBirdChecklists: ebird.NewChecklists(client, st),
+	reg := source.Registry{
 		model.SourceINat: inat.New(inat.NewClient(cfg.INat.BaseURL, cfg.INat.UserAgent),
 			cfg.INat.VolumeThreshold, cfg.INat.MaxPagesPerPoll, log),
-	}, nil
+	}
+	// An empty ebird.api_key disables the eBird sources (an iNat-only bot).
+	if cfg.EBird.APIKey == "" {
+		log.Warn("ebird.api_key is empty: eBird sources are disabled")
+		return reg, nil
+	}
+	key, err := res.Resolve(ctx, cfg.EBird.APIKey)
+	if err != nil {
+		return nil, fmt.Errorf("ebird.api_key: %w (set it to \"\" to run without eBird)", err)
+	}
+	client := ebird.NewClient(cfg.EBird.BaseURL, key)
+	reg[model.SourceEBirdNotable] = ebird.NewNotable(client)
+	reg[model.SourceEBirdChecklists] = ebird.NewChecklists(client, st)
+	return reg, nil
 }
 
 // restSink posts over Discord's REST API without opening a gateway session.
