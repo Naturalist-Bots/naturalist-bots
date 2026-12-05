@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/samber/lo"
 	"github.com/Naturalist-Bots/naturalist-bots/internal/secrets"
+	"github.com/samber/lo"
 )
 
 type EbirdRemote struct {
@@ -18,8 +18,8 @@ type EbirdRemote struct {
 	client *http.Client
 }
 
-func NewEbirdRemote(ctx context.Context, apiKeySecret string) (*EbirdRemote, error) {
-	apiKey, err := secrets.GetStringValue(ctx, apiKeySecret)
+func NewEbirdRemote(ctx context.Context, r *secrets.Resolver, apiKeySecret string) (*EbirdRemote, error) {
+	apiKey, err := r.Resolve(ctx, apiKeySecret)
 	if err != nil {
 		return nil, err
 	}
