@@ -9,6 +9,7 @@ import (
 
 	"github.com/Naturalist-Bots/naturalist-bots/internal/app"
 	"github.com/Naturalist-Bots/naturalist-bots/internal/config"
+	"github.com/Naturalist-Bots/naturalist-bots/internal/discordbot"
 	"github.com/Naturalist-Bots/naturalist-bots/internal/model"
 	"github.com/Naturalist-Bots/naturalist-bots/internal/secrets"
 	"github.com/Naturalist-Bots/naturalist-bots/internal/sink"
@@ -19,7 +20,7 @@ import (
 )
 
 func defaultDeps() deps {
-	return deps{sources: buildSources, liveSink: restSink}
+	return deps{sources: buildSources, liveSink: restSink, runBot: discordbot.Run}
 }
 
 func buildSources(ctx context.Context, cfg config.Config, res *secrets.Resolver, st store.Store, log *slog.Logger) (source.Registry, error) {
