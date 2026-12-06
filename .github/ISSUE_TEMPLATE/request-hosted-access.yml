@@ -39,3 +39,7 @@ body:
           required: true
         - label: I've read PRIVACY.md.
           required: true
+        - label: >-
+            This server is non-commercial: it isn't run by or for a for-profit business, and
+            isn't used to raise revenue. eBird's API terms don't allow commercial use.
+          required: true

@@ -16,6 +16,10 @@ import (
 // NotableColor is the green used by the original eBird Rarities Bot.
 const NotableColor = 0x00ff00
 
+// Attribution is the footer on every eBird post. The eBird API terms ask that eBird.org be
+// credited as the source wherever its data is shown.
+const Attribution = "Data: eBird.org"
+
 // rawObservation is an eBird observation with detail=full.
 type rawObservation struct {
 	SpeciesCode      string  `json:"speciesCode"`
@@ -197,7 +201,7 @@ func (n *Notable) Format(o model.Observation) sink.Message {
 	return sink.Message{
 		Title:  title,
 		Color:  NotableColor,
-		Footer: "eBird",
+		Footer: Attribution,
 		Fields: []sink.Field{
 			{Name: "Observer", Value: o.Observer},
 			{Name: "Location", Value: o.Location.Name},

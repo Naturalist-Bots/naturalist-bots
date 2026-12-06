@@ -129,7 +129,8 @@ type rawObservation struct {
 		Name  string `json:"name"`
 	} `json:"user"`
 	Photos []struct {
-		URL string `json:"url"`
+		URL         string `json:"url"`
+		Attribution string `json:"attribution"`
 	} `json:"photos"`
 }
 
@@ -174,6 +175,9 @@ func (r rawObservation) toModel() model.Observation {
 	for _, p := range r.Photos {
 		// The API returns square thumbnails; "medium" is a better size for embeds.
 		o.PhotoURLs = append(o.PhotoURLs, strings.Replace(p.URL, "/square.", "/medium.", 1))
+	}
+	if len(r.Photos) > 0 {
+		o.PhotoAttribution = r.Photos[0].Attribution
 	}
 	return o
 }
@@ -426,10 +430,14 @@ func (s *Source) Format(o model.Observation) sink.Message {
 			{Name: "Observed", Value: o.ObservedDisplay, Inline: true},
 			{Name: "Quality grade", Value: grade, Inline: true},
 		},
-		Footer: "iNaturalist",
+		Footer: "Data: iNaturalist.org",
 	}
 	if len(o.PhotoURLs) > 0 {
 		m.ImageURL = o.PhotoURLs[0]
+		// Photos stay under their owners' licenses: keep the credit and license with them.
+		if o.PhotoAttribution != "" {
+			m.Footer += " · Photo " + o.PhotoAttribution
+		}
 	}
 	return m
 }

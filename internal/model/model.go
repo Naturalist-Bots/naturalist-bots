@@ -46,9 +46,11 @@ type Observation struct {
 	ChecklistID     string   `json:"checklistId,omitempty"`
 	URL             string   `json:"url,omitempty"`
 	PhotoURLs       []string `json:"photoUrls,omitempty"`
-	Notable         bool     `json:"notable,omitempty"`
-	Confirmed       bool     `json:"confirmed,omitempty"`
-	QualityGrade    string   `json:"qualityGrade,omitempty"`
+	// PhotoAttribution credits the first photo, e.g. "(c) Ada L, some rights reserved (CC BY-NC)".
+	PhotoAttribution string `json:"photoAttribution,omitempty"`
+	Notable          bool   `json:"notable,omitempty"`
+	Confirmed        bool   `json:"confirmed,omitempty"`
+	QualityGrade     string `json:"qualityGrade,omitempty"`
 
 	// TitlePlace is the place shown after the name in a title ("Cook County"), chosen by the
 	// source for how wide the subscription is. Empty when the place would be redundant.

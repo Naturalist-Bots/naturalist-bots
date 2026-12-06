@@ -62,7 +62,7 @@ func (f *fakeINat) record(id int64) map[string]any {
 		"place_guess": "Cook County, IL, USA", "location": "41.9,-87.6",
 		"taxon":  map[string]any{"id": 12345 + id%2, "name": "Cardinalis cardinalis", "preferred_common_name": "Northern Cardinal"},
 		"user":   map[string]any{"login": "ada", "name": "Ada L"},
-		"photos": []map[string]any{{"url": "https://static.inaturalist.org/photos/1/square.jpg"}},
+		"photos": []map[string]any{{"url": "https://static.inaturalist.org/photos/1/square.jpg", "attribution": "(c) Ada L, some rights reserved (CC BY-NC)"}},
 	}
 }
 

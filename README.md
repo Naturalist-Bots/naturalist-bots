@@ -19,7 +19,9 @@ plenty) and easy to self-host. A hosted instance is available on request.
    It needs **View Channel**, **Send Messages** and **Embed Links** in the channels it
    posts to.
 2. [Request access](../../issues/new?template=request-hosted-access.yml) for your server.
-   Until it's enabled, commands reply with a link back here.
+   Until it's enabled, commands reply with a link back here. The hosted instance is for
+   **non-commercial** servers only: not run by or for a for-profit business, and not used to
+   raise revenue (see [Data sources and terms](#data-sources-and-terms)).
 3. In the channel where you want posts, run `/subscribe`.
 
 ### Commands
@@ -54,12 +56,19 @@ Images are published to `ghcr.io/naturalist-bots/naturalist-bots` for amd64 and 
 
 - **eBird**: data from [eBird](https://ebird.org), the Cornell Lab of Ornithology. Use of the
   eBird API is subject to the [eBird API Terms of Use](https://www.birds.cornell.edu/home/ebird-api-terms-of-use/):
-  non-commercial use, with attribution and links back to eBird (every post is labelled
-  eBird and links to the checklist). If you self-host, use your own API key.
+  non-commercial use only, with attribution and links back to eBird (every post is labelled
+  "Data: eBird.org" and links to the checklist). Commercial use (by or for a for-profit
+  business, or by a non-profit to raise revenue) needs written permission from the Cornell
+  Lab, so the hosted instance is only enabled for non-commercial servers. If you self-host,
+  use your own API key and keep to the same terms.
 - **iNaturalist**: data from [iNaturalist](https://www.inaturalist.org). The bot follows the
   [API recommended practices](https://www.inaturalist.org/pages/api+recommended+practices):
-  a descriptive User-Agent and no more than one request per second. Photos remain under their
-  owners' licenses and link back to the observation.
+  a descriptive User-Agent, no more than one request per second, 200 results per page, and
+  paging by `id_above`. Photos remain under their owners' licenses: each post carries the
+  photo's credit and license and links back to the observation.
+
+Naturalist Bots is an independent project. It isn't affiliated with or endorsed by the
+Cornell Lab of Ornithology, eBird or iNaturalist.
 
 See [PRIVACY.md](PRIVACY.md) for what the bot stores.
 
