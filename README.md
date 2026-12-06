@@ -54,8 +54,8 @@ Images are published to `ghcr.io/naturalist-bots/naturalist-bots` for amd64 and 
 
 - **eBird**: data from [eBird](https://ebird.org), the Cornell Lab of Ornithology. Use of the
   eBird API is subject to the [eBird API Terms of Use](https://www.birds.cornell.edu/home/ebird-api-terms-of-use/):
-  non-commercial use, with attribution and links back to eBird (every post links to the
-  checklist). If you self-host, use your own API key.
+  non-commercial use, with attribution and links back to eBird (every post is labelled
+  eBird and links to the checklist). If you self-host, use your own API key.
 - **iNaturalist**: data from [iNaturalist](https://www.inaturalist.org). The bot follows the
   [API recommended practices](https://www.inaturalist.org/pages/api+recommended+practices):
   a descriptive User-Agent and no more than one request per second. Photos remain under their
@@ -69,6 +69,13 @@ Bug reports, regional ignore lists and pull requests are welcome: see
 [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/architecture.md](docs/architecture.md).
 
 This project grew out of the eBird Rarities Bot for the Birding Illinois Discord.
+
+## Maintainers
+
+- [@mdjnewman](https://github.com/mdjnewman)
+
+To reach a maintainer about your server's data or the hosted instance, open an issue
+(don't include anything private). For security problems, see [SECURITY.md](SECURITY.md).
 
 ## License
 
