@@ -3,6 +3,9 @@
   "title": "Montrose Point Bird Sanctuary",
   "description": "X Snow Goose\n12 Mallard\n1 unknown1",
   "color": 2845872,
+  "footer": {
+    "text": "eBird"
+  },
   "fields": [
     {
       "name": "Observer",

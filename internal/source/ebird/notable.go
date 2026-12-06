@@ -195,8 +195,9 @@ func (n *Notable) Format(o model.Observation) sink.Message {
 		title += " | " + o.TitlePlace
 	}
 	return sink.Message{
-		Title: title,
-		Color: NotableColor,
+		Title:  title,
+		Color:  NotableColor,
+		Footer: "eBird",
 		Fields: []sink.Field{
 			{Name: "Observer", Value: o.Observer},
 			{Name: "Location", Value: o.Location.Name},

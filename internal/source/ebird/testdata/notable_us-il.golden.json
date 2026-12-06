@@ -2,6 +2,9 @@
   {
     "title": "American Wigeon x Mallard (hybrid) | Champaign County",
     "color": 65280,
+    "footer": {
+      "text": "eBird"
+    },
     "fields": [
       {
         "name": "Observer",
@@ -28,6 +31,9 @@
   {
     "title": "Ivory Gull | Cook County",
     "color": 65280,
+    "footer": {
+      "text": "eBird"
+    },
     "fields": [
       {
         "name": "Observer",
@@ -54,6 +60,9 @@
   {
     "title": "Snowy Owl | Cook County",
     "color": 65280,
+    "footer": {
+      "text": "eBird"
+    },
     "fields": [
       {
         "name": "Observer",
@@ -80,6 +89,9 @@
   {
     "title": "Snowy Owl | Cook County",
     "color": 65280,
+    "footer": {
+      "text": "eBird"
+    },
     "fields": [
       {
         "name": "Observer",

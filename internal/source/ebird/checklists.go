@@ -274,6 +274,7 @@ func (c *Checklists) Format(o model.Observation) sink.Message {
 		URL:         o.URL,
 		Description: strings.TrimRight(sb.String(), "\n"),
 		Color:       ChecklistColor,
+		Footer:      "eBird",
 		Fields: []sink.Field{
 			{Name: "Observer", Value: o.Observer, Inline: true},
 			{Name: "Date/time", Value: o.ObservedDisplay, Inline: true},
