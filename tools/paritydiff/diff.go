@@ -156,9 +156,9 @@ type Options struct {
 // Report is the result of a comparison.
 type Report struct {
 	Matched          int
-	MissingInNew     []Alert // old-bot alerts with no new-bot alert
-	CoveredBySummary []Alert // old-bot alerts named in a new-bot overflow summary instead
-	MissingInOld     []Alert // new-bot alerts with no old-bot alert
+	MissingInNew     []Alert  // old-bot alerts with no new-bot alert
+	CoveredBySummary []Alert  // old-bot alerts named in a new-bot overflow summary instead
+	MissingInOld     []Alert  // new-bot alerts with no old-bot alert
 	FieldDiffs       []string // same checklist, different fields
 	OtherChecklist   []string // matched, but each bot picked a different checklist
 	DuplicatesOld    []string
