@@ -40,7 +40,7 @@ func NewResolver() *Resolver {
 func (r *Resolver) Resolve(ctx context.Context, ref string) (string, error) {
 	scheme, rest, ok := strings.Cut(ref, ":")
 	if !ok || rest == "" {
-		return "", fmt.Errorf("secret reference %q must be env:NAME or gcpsm:projects/...", redact(ref))
+		return "", fmt.Errorf("secret reference %q must be env:NAME or gcpsm:projects/PROJECT/secrets/NAME", redact(ref))
 	}
 	switch scheme {
 	case "env":
