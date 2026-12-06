@@ -112,3 +112,10 @@ func TestDuplicatesAndAuthorFilter(t *testing.T) {
 		t.Fatalf("got %+v", r)
 	}
 }
+
+func TestBlankMessagesCounted(t *testing.T) {
+	p := Parse([]Message{{ID: "1", Timestamp: "2026-12-06T20:27:45Z", Author: Author{ID: "bot", Bot: true}}}, nil)
+	if p.Blank != 1 || len(p.Alerts) != 0 {
+		t.Fatalf("got %+v", p)
+	}
+}

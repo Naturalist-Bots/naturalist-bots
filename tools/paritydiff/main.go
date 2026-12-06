@@ -58,7 +58,18 @@ func main() {
 	if err != nil {
 		fail(fmt.Errorf("new channel: %w", err))
 	}
-	r := Compare(Parse(oldMsgs, authors(*oldAuthor)), Parse(newMsgs, authors(*newAuthor)), o)
+	oldP, newP := Parse(oldMsgs, authors(*oldAuthor)), Parse(newMsgs, authors(*newAuthor))
+	for _, c := range []struct {
+		name string
+		p    Parsed
+	}{{"old", oldP}, {"new", newP}} {
+		if c.p.Blank > 0 && len(c.p.Alerts) == 0 {
+			fail(fmt.Errorf("%s channel: %d bot messages came back blank and none parsed; the reading "+
+				"app needs the Message Content intent (Developer Portal > Bot > Privileged Gateway Intents)",
+				c.name, c.p.Blank))
+		}
+	}
+	r := Compare(oldP, newP, o)
 	r.WriteMarkdown(os.Stdout, o)
 	if !r.OK() {
 		os.Exit(1)

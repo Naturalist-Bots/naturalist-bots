@@ -11,6 +11,7 @@ import (
 // Message is the part of a Discord message the diff reads.
 type Message struct {
 	ID        string  `json:"id"`
+	Content   string  `json:"content"`
 	Timestamp string  `json:"timestamp"`
 	Author    Author  `json:"author"`
 	Embeds    []Embed `json:"embeds"`
@@ -63,6 +64,10 @@ type Summary struct {
 type Parsed struct {
 	Alerts    []Alert
 	Summaries []Summary
+	// Blank counts counted messages with no content and no embeds. Discord blanks other
+	// users' messages for an app without the Message Content intent, so a channel of blank
+	// messages means the reading app can't see the alerts, not that there weren't any.
+	Blank int
 }
 
 // Parse extracts notable alerts and overflow summaries. Messages from authors not in
@@ -77,6 +82,10 @@ func Parse(msgs []Message, authors map[string]bool) Parsed {
 			continue
 		}
 		posted, _ := time.Parse(time.RFC3339Nano, m.Timestamp)
+		if m.Content == "" && len(m.Embeds) == 0 {
+			p.Blank++
+			continue
+		}
 		for _, e := range m.Embeds {
 			if e.Color != notableColor {
 				continue
