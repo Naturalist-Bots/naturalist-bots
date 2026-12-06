@@ -104,7 +104,7 @@ func TestParityWithOriginalBot(t *testing.T) {
 		SpeciesCode: "snoowl1", ComName: "Snowy Owl", LocName: "Montrose Point", ObsDt: "2026-01-14 08:30",
 		ObsValid: true, SubID: "S1", Subnational2Code: "US-IL-031", Subnational2Name: "Cook",
 		Subnational1Code: "US-IL", CountryCode: "US", UserDisplayName: "Ada Lovelace",
-	}.toModel()
+	}.toModel(LevelSubnational1)
 	e := discord.Embed(n.Format(o))
 	if e.Title != "Snowy Owl | Cook County" || e.Color != 0x00ff00 {
 		t.Fatalf("title/color: %q %x", e.Title, e.Color)
@@ -127,19 +127,39 @@ func TestParityWithOriginalBot(t *testing.T) {
 	}
 }
 
-func TestPlaceTitle(t *testing.T) {
+func TestTitlePlace(t *testing.T) {
+	cook := model.Location{Name: "Montrose Point", CountryCode: "US", Subnational1Name: "Illinois",
+		Subnational2Code: "US-IL-031", Subnational2Name: "Cook"}
+	toronto := model.Location{Name: "Tommy Thompson Park", CountryCode: "CA", Subnational1Name: "Ontario",
+		Subnational2Code: "CA-ON-TO", Subnational2Name: "Toronto"}
+	noCounty := model.Location{Name: "Some Hotspot", CountryCode: "GB", Subnational1Name: "England"}
 	cases := []struct {
-		l    model.Location
-		want string
+		l     model.Location
+		level RegionLevel
+		want  string
 	}{
-		{model.Location{CountryCode: "US", Subnational2Code: "US-IL-031", Subnational2Name: "Cook"}, "Cook County"},
-		{model.Location{CountryCode: "CA", Subnational2Code: "CA-ON-TO", Subnational2Name: "Toronto"}, "Toronto"},
-		{model.Location{CountryCode: "GB", Name: "Some Hotspot"}, "Some Hotspot"},
+		{cook, LevelCountry, "Cook County, Illinois"},
+		{cook, LevelSubnational1, "Cook County"},
+		{cook, LevelSubnational2, ""},
+		{cook, LevelLocation, ""},
+		{toronto, LevelSubnational1, "Toronto"},
+		{toronto, LevelCountry, "Toronto, Ontario"},
+		{noCounty, LevelSubnational1, "Some Hotspot"},
+		{noCounty, LevelCountry, "England"},
+		{model.Location{Name: "Bare"}, LevelCountry, "Bare"},
 	}
 	for _, c := range cases {
-		if got := PlaceTitle(c.l); got != c.want {
-			t.Errorf("%+v: got %q want %q", c.l, got, c.want)
+		if got := TitlePlace(c.l, c.level); got != c.want {
+			t.Errorf("%s at level %d: got %q want %q", c.l.Name, c.level, got, c.want)
 		}
+	}
+}
+
+func TestTitleWithoutPlace(t *testing.T) {
+	o := rawObservation{ComName: "Snowy Owl", LocName: "Montrose Point", Subnational2Code: "US-IL-031",
+		Subnational2Name: "Cook", CountryCode: "US"}.toModel(LevelSubnational2)
+	if got := NewNotable(nil).Format(o).Title; got != "Snowy Owl" {
+		t.Fatalf("county subscription title: %q", got)
 	}
 }
 

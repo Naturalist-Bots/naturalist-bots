@@ -65,9 +65,10 @@ func NotableDedupKey(speciesCode, sub2Code, sub1Code, obsDt string) string {
 	return speciesCode + "|" + sub2Code + "|" + sub1Code + "|" + obsDate(obsDt)
 }
 
-func (r rawObservation) toModel() model.Observation {
+// toModel converts a raw observation for a subscription at the given region level.
+func (r rawObservation) toModel(level RegionLevel) model.Observation {
 	t, _, _ := ParseObsDate(r.ObsDt)
-	return model.Observation{
+	o := model.Observation{
 		Source:         model.SourceEBirdNotable,
 		ID:             r.ObsID,
 		CommonName:     r.ComName,
@@ -89,6 +90,8 @@ func (r rawObservation) toModel() model.Observation {
 		Confirmed:       r.ObsValid,
 		DedupKey:        NotableDedupKey(r.SpeciesCode, r.Subnational2Code, r.Subnational1Code, r.ObsDt),
 	}
+	o.TitlePlace = TitlePlace(o.Location, level)
+	return o
 }
 
 // Notable is the eBird notable observations source.
@@ -104,7 +107,7 @@ func (n *Notable) Type() string { return model.SourceEBirdNotable }
 
 // Fetch returns yesterday-and-today's notable observations for a region, oldest first.
 func (n *Notable) Fetch(ctx context.Context, q model.Query, _ int64) (source.Result, error) {
-	region, _, err := ParseRegion(q.Region)
+	region, level, err := ParseRegion(q.Region)
 	if err != nil {
 		return source.Result{}, err
 	}
@@ -115,7 +118,7 @@ func (n *Notable) Fetch(ctx context.Context, q model.Query, _ int64) (source.Res
 	}
 	obs := make([]model.Observation, 0, len(raw))
 	for _, r := range raw {
-		obs = append(obs, r.toModel())
+		obs = append(obs, r.toModel(level))
 	}
 	sort.SliceStable(obs, func(i, j int) bool { return obs[i].ObservedDisplay < obs[j].ObservedDisplay })
 	return source.Result{Observations: obs}, nil
@@ -139,16 +142,42 @@ func ValidateOffline(q model.Query) error {
 	return err
 }
 
-// PlaceTitle is the "| …" half of an embed title: "Cook County" for US counties,
-// otherwise the county-equivalent name, or the location name if there isn't one.
-func PlaceTitle(l model.Location) string {
-	if l.Subnational2Name != "" {
-		if l.CountryCode == "US" || strings.HasPrefix(l.Subnational2Code, "US-") {
-			return l.Subnational2Name + " County"
-		}
-		return l.Subnational2Name
+// countyName is "Cook County" for US counties, otherwise the county-equivalent name.
+func countyName(l model.Location) string {
+	if l.Subnational2Name == "" {
+		return ""
 	}
-	return l.Name
+	if l.CountryCode == "US" || strings.HasPrefix(l.Subnational2Code, "US-") {
+		return l.Subnational2Name + " County"
+	}
+	return l.Subnational2Name
+}
+
+// TitlePlace is the place after the name in a notable title. It only says what the
+// subscription doesn't already: the county for a state, county and state for a country,
+// and nothing for a county or hotspot (the Location field still names the spot).
+func TitlePlace(l model.Location, level RegionLevel) string {
+	county := countyName(l)
+	switch level {
+	case LevelCountry:
+		var parts []string
+		for _, p := range []string{county, l.Subnational1Name} {
+			if p != "" {
+				parts = append(parts, p)
+			}
+		}
+		if len(parts) == 0 {
+			return l.Name
+		}
+		return strings.Join(parts, ", ")
+	case LevelSubnational1:
+		if county == "" {
+			return l.Name
+		}
+		return county
+	default:
+		return ""
+	}
 }
 
 func yesNo(b bool) string {
@@ -158,11 +187,15 @@ func yesNo(b bool) string {
 	return "No"
 }
 
-// Format renders the parity embed: green, "ComName | X County", with
+// Format renders the parity embed: green, "ComName | X County" (see TitlePlace), with
 // Observer / Location / Date / Confirmed? / checklist link.
 func (n *Notable) Format(o model.Observation) sink.Message {
+	title := o.CommonName
+	if o.TitlePlace != "" {
+		title += " | " + o.TitlePlace
+	}
 	return sink.Message{
-		Title: o.CommonName + " | " + PlaceTitle(o.Location),
+		Title: title,
 		Color: NotableColor,
 		Fields: []sink.Field{
 			{Name: "Observer", Value: o.Observer},

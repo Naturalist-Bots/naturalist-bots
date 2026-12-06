@@ -50,6 +50,10 @@ type Observation struct {
 	Confirmed       bool     `json:"confirmed,omitempty"`
 	QualityGrade    string   `json:"qualityGrade,omitempty"`
 
+	// TitlePlace is the place shown after the name in a title ("Cook County"), chosen by the
+	// source for how wide the subscription is. Empty when the place would be redundant.
+	TitlePlace string `json:"titlePlace,omitempty"`
+
 	// DedupKey identifies the observation for "already posted" checks within a subscription.
 	DedupKey string `json:"dedupKey"`
 

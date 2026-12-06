@@ -245,21 +245,10 @@ func formatDuration(m *int) string {
 	}
 }
 
-// countyTitle is the county half of a checklist title.
-func countyTitle(l model.Location) string {
-	if l.Subnational2Name == "" {
-		return l.Subnational1Name
-	}
-	if l.CountryCode == "US" || strings.HasPrefix(l.Subnational2Code, "US-") {
-		return l.Subnational2Name + " County"
-	}
-	return l.Subnational2Name
-}
-
 // maxSpeciesLines keeps the description readable; the rest are summarised.
 const maxSpeciesLines = 60
 
-// Format renders a checklist: "Location | County", observer, date, duration,
+// Format renders a checklist: location name, observer, date, duration,
 // completeness, species count, and species with counts in taxonomic order.
 func (c *Checklists) Format(o model.Observation) sink.Message {
 	cl := o.Checklist
@@ -279,12 +268,9 @@ func (c *Checklists) Format(o model.Observation) sink.Message {
 	if rest := len(cl.Species) - shown; rest > 0 {
 		fmt.Fprintf(&sb, "…+%d more", rest)
 	}
-	title := o.Location.Name
-	if ct := countyTitle(o.Location); ct != "" {
-		title += " | " + ct
-	}
+	// Checklist feeds are a county or a hotspot, so the county would be redundant.
 	return sink.Message{
-		Title:       title,
+		Title:       o.Location.Name,
 		URL:         o.URL,
 		Description: strings.TrimRight(sb.String(), "\n"),
 		Color:       ChecklistColor,
