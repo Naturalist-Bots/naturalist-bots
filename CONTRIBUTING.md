@@ -40,7 +40,10 @@ in lower case: `us-wi.txt` for Wisconsin. Subscriptions in that region use it by
 - Use current eBird common names exactly. Matching ignores case and anything in
   parentheses, so `Mallard` also covers `Mallard (Domestic type)`.
 - A weekly workflow checks every entry against the eBird taxonomy and opens an issue for
-  names it doesn't recognise (usually renames after a taxonomy update).
+  names it doesn't recognise (usually renames after a taxonomy update). It reads the
+  `EBIRD_API_KEY` repository secret, which is the **same key the hosted instance uses**.
+  If you rotate the hosted bot's key, update this secret too, or the check fails. If the
+  secret might have leaked, rotate the key, which also changes it for the hosted bot.
 - Lists are compiled into the binary, so a change reaches a running bot with the next release.
 
 ## Architecture
