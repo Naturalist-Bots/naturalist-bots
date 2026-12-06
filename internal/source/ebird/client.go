@@ -4,6 +4,7 @@ package ebird
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -114,7 +115,8 @@ func (c *Client) RegionInfo(ctx context.Context, code string) (string, error) {
 		Result string `json:"result"`
 	}
 	err := c.get(ctx, "/v2/ref/region/info/"+url.PathEscape(code), nil, &info)
-	if he, ok := err.(*HTTPError); ok && (he.Status == http.StatusBadRequest || he.Status == http.StatusNotFound) {
+	var he *HTTPError
+	if errors.As(err, &he) && (he.Status == http.StatusBadRequest || he.Status == http.StatusNotFound) {
 		return "", source.InvalidQuery(fmt.Sprintf("eBird doesn't recognise %s", code))
 	}
 	if err != nil {
