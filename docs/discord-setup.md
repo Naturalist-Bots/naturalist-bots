@@ -22,6 +22,12 @@
    minutes to appear the first time). In your home server, run
    `/admin allow guild:<your server id>`, then `/subscribe` in a channel.
 
+## A separate app for testing
+
+To try changes without touching your production bot, create a second application the same
+way, with **Public Bot** off, and invite it only to a test server. Run it with its own
+token and database.
+
 ## Channel permissions
 
 The bot needs **View Channel**, **Send Messages** and **Embed Links** in each channel it
