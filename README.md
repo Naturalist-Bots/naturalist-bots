@@ -17,7 +17,7 @@ plenty) and easy to self-host. A hosted instance is available on request.
 
 The hosted bot appears in Discord as **eBird Rarities Bot**.
 
-1. Invite the bot with this link: _TODO: invite URL_.
+1. [Invite the bot](https://discord.com/oauth2/authorize?client_id=1224898395253244014).
    It needs **View Channel**, **Send Messages** and **Embed Links** in the channels it
    posts to.
 2. [Request access](../../issues/new?template=request-hosted-access.yml) for your server.
