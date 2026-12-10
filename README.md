@@ -15,7 +15,7 @@ plenty) and easy to self-host. A hosted instance is available on request.
 
 ## Using the hosted bot
 
-The hosted bot appears in Discord as **eBird Rarities Bot**.
+The hosted bot appears in Discord as **Naturalist Observations**.
 
 1. [Invite the bot](https://discord.com/oauth2/authorize?client_id=1224898395253244014).
    It needs **View Channel**, **Send Messages** and **Embed Links** in the channels it
