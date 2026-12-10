@@ -119,7 +119,7 @@ Common Yellowthroat
 Connecticut/MacGillivray's/Mourning Warbler
 Cooper's Hawk
 Cooper's Hawk/American Goshawk
-cormorant sp.
+cormorant/shag sp.
 corvid sp.
 crow sp.
 cuckoo sp.
@@ -139,6 +139,7 @@ Dunlin
 eagle sp.
 Eastern Bluebird
 Eastern Kingbird
+Eastern Marsh Wren
 Eastern Meadowlark
 Eastern Phoebe
 Eastern Screech-Owl
@@ -259,7 +260,6 @@ Mallard/Mexican Duck
 Mallard x American Black Duck
 Mallard x Northern Pintail
 Mandarin Duck
-Marsh Wren
 Melanerpes sp.
 merganser sp.
 Merlin
@@ -319,6 +319,7 @@ Pine Warbler
 pipit sp.
 Podiceps sp.
 Prairie Warbler
+Prairie Willet
 Prothonotary Warbler
 Purple Finch
 Purple Martin
@@ -355,13 +356,14 @@ Ruddy Shelduck
 Rufous/Allen's Hummingbird
 Rusty Blackbird
 Rusty/Brewer's Blackbird
+Saltmarsh/Prairie Willet
 Savannah Sparrow
 Scarlet Tanager
 Scissor-tailed Flycatcher
 Scolopacidae sp.
 scoter sp.
-Sedge/Marsh Wren
 Sedge Wren
+Sedge/Western/Eastern Marsh Wren
 Selasphorus sp.
 Semipalmated Plover
 Semipalmated Sandpiper
@@ -420,6 +422,7 @@ Virginia Rail
 waterfowl sp.
 Western Cattle-Egret
 Western/Clark's Grebe
+Western/Eastern Marsh Wren
 Western/Eastern Meadowlark
 Western/Eastern Wood-Pewee
 Western Kingbird
@@ -437,7 +440,6 @@ White-throated Sparrow
 white-winged gull sp.
 Whooper Swan
 Wild Turkey
-Willet
 Willow Flycatcher
 Wilson's Phalarope
 Wilson's Snipe

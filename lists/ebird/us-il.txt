@@ -7,6 +7,7 @@ American Coot
 American Crow
 American Golden-Plover
 American Goldfinch
+American Herring Gull
 American Kestrel
 American Pipit
 American Redstart
@@ -28,9 +29,9 @@ Belted Kingfisher
 Black-and-white Warbler
 Black-bellied Plover
 Black-billed Cuckoo
+Black-crowned Night Heron
 Blackburnian Warbler
 Black-capped Chickadee
-Black-crowned Night-Heron
 Black-necked Stilt
 Blackpoll Warbler
 Black Scoter
@@ -88,6 +89,7 @@ Downy Woodpecker
 Dunlin
 Eastern Bluebird
 Eastern Kingbird
+Eastern Marsh Wren
 Eastern Meadowlark
 Eastern Phoebe
 Eastern Screech-Owl
@@ -125,7 +127,6 @@ Green-winged Teal
 Hairy Woodpecker
 Henslow's Sparrow
 Hermit Thrush
-Herring Gull
 Hooded Merganser
 Hooded Warbler
 Horned Grebe
@@ -157,7 +158,6 @@ Magnolia Warbler
 Mallard
 Mallard x American Black Duck
 Mallard x Northern Pintail
-Marsh Wren
 Merlin
 Monk Parakeet
 Mourning Dove
@@ -192,6 +192,7 @@ Pine Siskin
 Pine Warbler
 Piping Plover
 Prairie Warbler
+Prairie Willet
 Prothonotary Warbler
 Purple Finch
 Purple Martin
@@ -218,6 +219,7 @@ Ruby-throated Hummingbird
 Ruddy Duck
 Ruddy Turnstone
 Rusty Blackbird
+Saltmarsh/Prairie Willet
 Sanderling
 Sandhill Crane
 Savannah Sparrow
@@ -241,7 +243,7 @@ Summer Tanager
 Surf Scoter
 Swainson's Thrush
 Swamp Sparrow
-Swan Goose x Canada Goose
+Swan x Canada Goose
 Tennessee Warbler
 Tree Swallow
 Trumpeter Swan
@@ -253,6 +255,7 @@ Veery
 Vesper Sparrow
 Virginia Rail
 Western Cattle-Egret
+Western/Eastern Marsh Wren
 White-breasted Nuthatch
 White-crowned Sparrow
 White-eyed Vireo
@@ -260,7 +263,6 @@ White-rumped Sandpiper
 White-throated Sparrow
 White-winged Scoter
 Wild Turkey
-Willet
 Willow Flycatcher
 Wilson's Phalarope
 Wilson's Snipe
@@ -272,7 +274,7 @@ Yellow-bellied Flycatcher
 Yellow-bellied Sapsucker
 Yellow-billed Cuckoo
 Yellow-breasted Chat
-Yellow-crowned Night-Heron
+Yellow-crowned Night Heron
 Yellow-rumped Warbler
 Yellow-throated Vireo
 Yellow-throated Warbler
