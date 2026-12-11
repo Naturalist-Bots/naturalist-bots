@@ -113,10 +113,13 @@ func TestChecklistsWindowAndOrder(t *testing.T) {
 	if fmt.Sprint(ids) != "[S2 S3]" {
 		t.Fatalf("got %v", ids)
 	}
-	if cs.views.Load() != 2 {
-		t.Fatalf("views fetched only for in-window checklists: %d", cs.views.Load())
+	if cs.views.Load() != 0 {
+		t.Fatalf("Fetch should leave details to Detail: %d views", cs.views.Load())
 	}
-	o := res.Observations[1]
+	o, err := c.Detail(context.Background(), res.Observations[1])
+	if err != nil {
+		t.Fatal(err)
+	}
 	if o.Location.Name != "Montrose" || o.Observer != "Observer S3" || *o.Checklist.DurationMinutes != 90 || !o.Checklist.Complete {
 		t.Fatalf("%+v %+v", o, o.Checklist)
 	}
@@ -126,9 +129,9 @@ func TestChecklistsWindowAndOrder(t *testing.T) {
 		t.Fatalf("species: %+v", sp)
 	}
 
-	// Second fetch uses cached views and taxonomy.
-	c.Fetch(context.Background(), model.Query{Region: "L1"}, 0)
-	if cs.views.Load() != 2 || cs.taxonomy.Load() != 1 {
+	// Asking again uses the cached view and taxonomy.
+	c.Detail(context.Background(), res.Observations[1])
+	if cs.views.Load() != 1 || cs.taxonomy.Load() != 1 {
 		t.Fatalf("expected caching: views %d taxonomy %d", cs.views.Load(), cs.taxonomy.Load())
 	}
 }
@@ -196,7 +199,11 @@ func TestChecklistFormatGolden(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	golden(t, "checklist.golden.json", discord.Embed(c.Format(res.Observations[0])))
+	o, err := c.Detail(context.Background(), res.Observations[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	golden(t, "checklist.golden.json", discord.Embed(c.Format(o)))
 }
 
 func TestChecklistFormatTruncatesSpecies(t *testing.T) {

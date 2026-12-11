@@ -93,7 +93,7 @@ func NewChecklists(c *Client, st store.Store) *Checklists {
 // Type implements source.Source.
 func (c *Checklists) Type() string { return model.SourceEBirdChecklists }
 
-// Bulk implements source.Bulk: each new checklist is its own request.
+// Bulk implements source.Bulk: each checklist posted is its own request.
 func (c *Checklists) Bulk() bool { return true }
 
 // Validate allows counties (subnational2) and hotspots only.
@@ -125,7 +125,8 @@ func ValidateChecklistsOffline(q model.Query) error {
 
 func checklistCacheKey(subID string) string { return store.PrefixCache + "checklist/" + subID }
 
-// Fetch returns checklists from the last two days, oldest first, with their species.
+// Fetch returns checklists from the last two days, oldest first. It's one request: Detail
+// adds each checklist's species, duration and completeness.
 func (c *Checklists) Fetch(ctx context.Context, q model.Query, _ int64) (source.Result, error) {
 	region, level, err := ParseRegion(q.Region)
 	if err != nil {
@@ -141,10 +142,6 @@ func (c *Checklists) Fetch(ctx context.Context, q model.Query, _ int64) (source.
 	// The feed has no date window (a quiet hotspot's latest 200 can span months),
 	// so only recent entries are considered.
 	cutoff := c.Now().Add(-ChecklistWindow).Format("2006-01-02")
-	tax, taxErr := c.Taxonomy.Get(ctx)
-	if taxErr != nil {
-		return source.Result{}, fmt.Errorf("taxonomy: %w", taxErr)
-	}
 	var obs []model.Observation
 	seen := map[string]bool{}
 	for _, f := range feed {
@@ -156,14 +153,27 @@ func (c *Checklists) Fetch(ctx context.Context, q model.Query, _ int64) (source.
 		if !ok || display[:10] < cutoff {
 			continue
 		}
-		view, err := c.view(ctx, f.SubID)
-		if err != nil {
-			return source.Result{}, err
-		}
-		obs = append(obs, toChecklistObservation(f, view, t, display, tax))
+		obs = append(obs, toChecklistObservation(f, t, display))
 	}
 	sort.SliceStable(obs, func(i, j int) bool { return obs[i].ObservedDisplay < obs[j].ObservedDisplay })
 	return source.Result{Observations: obs}, nil
+}
+
+// Detail implements source.Detailer.
+func (c *Checklists) Detail(ctx context.Context, o model.Observation) (model.Observation, error) {
+	tax, err := c.Taxonomy.Get(ctx)
+	if err != nil {
+		return o, fmt.Errorf("taxonomy: %w", err)
+	}
+	v, err := c.view(ctx, o.ChecklistID)
+	if err != nil {
+		return o, err
+	}
+	if o.Observer == "" {
+		o.Observer = v.UserDisplayName
+	}
+	o.Checklist = toChecklist(v, tax)
+	return o, nil
 }
 
 func (c *Checklists) view(ctx context.Context, subID string) (checklistView, error) {
@@ -183,7 +193,7 @@ func (c *Checklists) view(ctx context.Context, subID string) (checklistView, err
 	return v, nil
 }
 
-func toChecklistObservation(f feedEntry, v checklistView, t time.Time, display string, tax map[string]Taxon) model.Observation {
+func toChecklist(v checklistView, tax map[string]Taxon) *model.Checklist {
 	type line struct {
 		e     model.ChecklistEntry
 		order float64
@@ -210,14 +220,14 @@ func toChecklistObservation(f feedEntry, v checklistView, t time.Time, display s
 		m := int(math.Round(*v.DurationHrs * 60))
 		dur = &m
 	}
-	observer := f.UserDisplayName
-	if observer == "" {
-		observer = v.UserDisplayName
-	}
+	return &model.Checklist{DurationMinutes: dur, Complete: v.AllObsReported, Species: species}
+}
+
+func toChecklistObservation(f feedEntry, t time.Time, display string) model.Observation {
 	return model.Observation{
 		Source:   model.SourceEBirdChecklists,
 		ID:       f.SubID,
-		Observer: observer,
+		Observer: f.UserDisplayName,
 		Location: model.Location{
 			Name: f.Loc.Name, LocID: f.Loc.LocID, Lat: f.Loc.Lat, Lng: f.Loc.Lng,
 			CountryCode:      f.Loc.CountryCode,
@@ -229,7 +239,6 @@ func toChecklistObservation(f feedEntry, v checklistView, t time.Time, display s
 		ChecklistID:     f.SubID,
 		URL:             "https://ebird.org/checklist/" + url.PathEscape(f.SubID),
 		DedupKey:        f.SubID,
-		Checklist:       &model.Checklist{DurationMinutes: dur, Complete: v.AllObsReported, Species: species},
 	}
 }
 

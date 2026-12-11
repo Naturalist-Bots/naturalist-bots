@@ -44,6 +44,12 @@ type Previewer interface {
 	PreviewCursor(ctx context.Context, q model.Query) (int64, error)
 }
 
+// Detailer is implemented by sources whose Fetch leaves out details that cost a request
+// each. The engine asks for them only for observations it's about to post.
+type Detailer interface {
+	Detail(ctx context.Context, o model.Observation) (model.Observation, error)
+}
+
 // Bulk is implemented by sources that can make many requests in one fetch. They're
 // polled last, so they can't use up a shared API allowance before the other feeds run.
 type Bulk interface {

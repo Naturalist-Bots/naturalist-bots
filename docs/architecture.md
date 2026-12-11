@@ -44,11 +44,13 @@ after imports, restarts and outages.
 
 ### eBird rate limits
 
-eBird allows 25 requests per 5 seconds and 500 per hour for each API key. A checklist feed
-makes one request per new checklist, so a busy county can need 200 at first. All eBird feeds
-share one client, which sends at most four requests a second and waits and retries briefly
-after a 429. If a feed still fails, it's retried at the next poll; checklist details already
-fetched are cached. Checklist feeds are polled last, so they can't hold up rare-bird alerts.
+eBird allows 25 requests per 5 seconds and 500 per hour for each API key. Listing a
+county's checklists is one request, but each checklist's details are another, so those are
+fetched only for checklists about to be posted: none when baselining, and at most the
+per-poll post limit after that. All eBird feeds share one client, which sends at most four
+requests a second and waits and retries briefly after a 429. Anything that still fails is
+retried at the next poll. Checklist feeds are polled last, so they can't hold up rare-bird
+alerts.
 
 ### Send errors
 

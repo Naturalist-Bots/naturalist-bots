@@ -327,6 +327,11 @@ func (e *Engine) processSub(ctx context.Context, src source.Source, stale *model
 	if len(fresh) > limit {
 		head, rest = fresh[:limit], fresh[limit:]
 	}
+	head, detailErr := e.details(ctx, src, head)
+	if detailErr != nil {
+		st.GroupErrors++
+		log.Warn("some details couldn't be fetched; will retry next poll", "err", detailErr)
+	}
 	msgs := make([]sink.Message, 0, len(head)+1)
 	for _, o := range head {
 		msgs = append(msgs, src.Format(o))
@@ -338,6 +343,10 @@ func (e *Engine) processSub(ctx context.Context, src source.Source, stale *model
 			names = append(names, displayName(o))
 		}
 		msgs = append(msgs, src.Summary(names, len(rest)+res.Omitted))
+	}
+
+	if len(msgs) == 0 {
+		return false
 	}
 
 	results := e.Sink.Post(ctx, sink.Target{GuildID: sub.GuildID, ChannelID: sub.ChannelID}, msgs)
@@ -404,7 +413,34 @@ func (e *Engine) processSub(ctx context.Context, src source.Source, stale *model
 	if err := e.Subs.RecordSuccess(ctx, sub.ID); err != nil && !errors.Is(err, subs.ErrNotFound) {
 		log.Error("record success", "err", err)
 	}
-	return true
+	return detailErr == nil
+}
+
+// maxDetailErrors stops a struggling API from holding up the poll, while one bad item
+// doesn't hold up the rest.
+const maxDetailErrors = 3
+
+// details completes observations for sources that fetch details separately. Any that fail
+// are left out, so they stay unseen and are retried at the next poll.
+func (e *Engine) details(ctx context.Context, src source.Source, in []model.Observation) ([]model.Observation, error) {
+	d, ok := src.(source.Detailer)
+	if !ok {
+		return in, nil
+	}
+	var errs []error
+	out := make([]model.Observation, 0, len(in))
+	for _, o := range in {
+		full, err := d.Detail(ctx, o)
+		if err != nil {
+			errs = append(errs, err)
+			if len(errs) == maxDetailErrors || ctx.Err() != nil {
+				break
+			}
+			continue
+		}
+		out = append(out, full)
+	}
+	return out, errors.Join(errs...)
 }
 
 func displayName(o model.Observation) string {

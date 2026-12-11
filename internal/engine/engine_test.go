@@ -510,6 +510,46 @@ func TestFailingGroupDoesNotBlockOthers(t *testing.T) {
 	eq(t, h.sink.take("il"), []string{"IL1"})
 }
 
+type detailSource struct {
+	*fakeSource
+	bad   map[string]bool
+	calls int
+}
+
+func (d *detailSource) Detail(_ context.Context, o model.Observation) (model.Observation, error) {
+	d.calls++
+	if d.bad[o.CommonName] {
+		return o, errors.New("429")
+	}
+	o.CommonName += "+"
+	return o, nil
+}
+
+func TestDetailsOnlyForPosts(t *testing.T) {
+	h := newHarness(t)
+	d := &detailSource{fakeSource: h.src, bad: map[string]bool{"B": true}}
+	h.eng.Sources = source.Registry{"fake": d}
+	h.allow("g")
+	h.src.set(qIL, "old1", "old2")
+	h.subscribe("g", "c", qIL)
+	h.poll()
+	if d.calls != 0 {
+		t.Fatalf("baselining fetched %d details", d.calls)
+	}
+	h.src.set(qIL, "old1", "old2", "A", "B", "C")
+	if st := h.poll(); st.GroupErrors != 1 {
+		t.Fatalf("stats %+v", st)
+	}
+	eq(t, h.sink.take("c"), []string{"A+", "C+"})
+	if d.calls != 3 {
+		t.Fatalf("calls = %d, want 3 (new ones only)", d.calls)
+	}
+	// The failed one is retried.
+	d.bad = nil
+	h.poll()
+	eq(t, h.sink.take("c"), []string{"B+"})
+}
+
 type bulkSource struct{ *fakeSource }
 
 func (bulkSource) Bulk() bool { return true }
