@@ -15,7 +15,10 @@ plenty) and easy to self-host. A hosted instance is available on request.
 
 *A rare-bird alert. The observer's name and checklist number are hidden here; real posts show them.*
 
-<!-- TODO: screenshots of a checklist and an iNat post -->
+<img src="docs/images/ebird-checklist.png" width="320" alt="A new eBird checklist in Discord: Montrose Point Bird Sanctuary, with every species and count, the observer, date and time, duration, whether it's complete, and the number of species">
+<img src="docs/images/inat-observation.png" width="400" alt="An iNaturalist observation in Discord: Snow Goose at Winnemac Park, Chicago, with the observer, date observed, quality grade, the photo and its licence">
+
+*A new checklist and an iNaturalist observation. Observer names and the photo are hidden here; real posts show them, with the photo's credit and licence.*
 
 ## Using the hosted bot
 
