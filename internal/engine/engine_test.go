@@ -510,6 +510,25 @@ func TestFailingGroupDoesNotBlockOthers(t *testing.T) {
 	eq(t, h.sink.take("il"), []string{"IL1"})
 }
 
+type bulkSource struct{ *fakeSource }
+
+func (bulkSource) Bulk() bool { return true }
+
+func TestBulkSourcesPollLast(t *testing.T) {
+	h := newHarness(t)
+	// "a-bulk" sorts before "fake", so only Bulk can put it last.
+	b := bulkSource{newFakeSource("a-bulk")}
+	h.eng.Sources = source.Registry{"fake": h.src, "a-bulk": b}
+	h.allow("g")
+	h.subscribeType("a-bulk", "g", "c", qIL)
+	h.subscribe("g", "c", qIL)
+	h.poll()
+	h.src.set(qIL, "rare")
+	b.set(qIL, "checklist")
+	h.poll()
+	eq(t, h.sink.take("c"), []string{"rare", "checklist"})
+}
+
 func TestSharedFetchPerQuery(t *testing.T) {
 	h := newHarness(t)
 	h.allow("g")

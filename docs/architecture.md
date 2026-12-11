@@ -42,6 +42,14 @@ resumed after the bot is re-invited. `/subscribe`, `/admin allow` and re-invites
 immediately; anything else is baselined on the next poll. This is what prevents floods
 after imports, restarts and outages.
 
+### eBird rate limits
+
+eBird allows 25 requests per 5 seconds and 500 per hour for each API key. A checklist feed
+makes one request per new checklist, so a busy county can need 200 at first. All eBird feeds
+share one client, which sends at most four requests a second and waits and retries briefly
+after a 429. If a feed still fails, it's retried at the next poll; checklist details already
+fetched are cached. Checklist feeds are polled last, so they can't hold up rare-bird alerts.
+
 ### Send errors
 
 The Discord sink classifies every failed post:

@@ -44,6 +44,12 @@ type Previewer interface {
 	PreviewCursor(ctx context.Context, q model.Query) (int64, error)
 }
 
+// Bulk is implemented by sources that can make many requests in one fetch. They're
+// polled last, so they can't use up a shared API allowance before the other feeds run.
+type Bulk interface {
+	Bulk() bool
+}
+
 // Validator checks and canonicalises a query at subscribe time.
 type Validator interface {
 	Validate(ctx context.Context, q model.Query) (model.Query, error)

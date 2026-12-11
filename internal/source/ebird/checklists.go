@@ -93,6 +93,9 @@ func NewChecklists(c *Client, st store.Store) *Checklists {
 // Type implements source.Source.
 func (c *Checklists) Type() string { return model.SourceEBirdChecklists }
 
+// Bulk implements source.Bulk: each new checklist is its own request.
+func (c *Checklists) Bulk() bool { return true }
+
 // Validate allows counties (subnational2) and hotspots only.
 func (c *Checklists) Validate(ctx context.Context, q model.Query) (model.Query, error) {
 	region, level, err := ParseRegion(q.Region)

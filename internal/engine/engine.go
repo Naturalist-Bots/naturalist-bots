@@ -129,7 +129,17 @@ func (e *Engine) PollOnce(ctx context.Context, types ...string) (Stats, error) {
 	for k := range groups {
 		keys = append(keys, k)
 	}
-	sort.Strings(keys)
+	bulk := func(gk string) bool {
+		src, _ := e.Sources.Get(groups[gk][0].SourceType)
+		b, ok := src.(source.Bulk)
+		return ok && b.Bulk()
+	}
+	sort.Slice(keys, func(i, j int) bool {
+		if bi, bj := bulk(keys[i]), bulk(keys[j]); bi != bj {
+			return bj
+		}
+		return keys[i] < keys[j]
+	})
 
 	for _, gk := range keys {
 		if ctx.Err() != nil {
