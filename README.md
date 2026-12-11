@@ -11,7 +11,11 @@ A Discord bot that posts wildlife sightings to your server:
 Server admins set it up with slash commands. It's cheap to run (a free-tier VM is
 plenty) and easy to self-host. A hosted instance is available on request.
 
-<!-- TODO: screenshots of a notable alert, a checklist and an iNat post -->
+<img src="docs/images/ebird-notable.png" width="440" alt="A rare-bird alert in Discord: Surf Scoter, St. Charles County, with the observer, location, date, whether it's confirmed, and a link to the eBird checklist">
+
+*A rare-bird alert. The observer's name and checklist number are hidden here; real posts show them.*
+
+<!-- TODO: screenshots of a checklist and an iNat post -->
 
 ## Using the hosted bot
 
