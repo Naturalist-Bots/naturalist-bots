@@ -1,9 +1,17 @@
 version: 2
+# Cooldown delays version updates until a release is N days old, to stay clear of
+# compromised releases that get pulled within days. Security updates (enabled in
+# repo settings) ignore cooldown and open immediately.
 updates:
   - package-ecosystem: gomod
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+      semver-minor-days: 7
+      semver-patch-days: 7
     groups:
       google-cloud:
         patterns: ["cloud.google.com/*", "google.golang.org/*"]
@@ -11,7 +19,12 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
   - package-ecosystem: docker
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
